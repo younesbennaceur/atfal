@@ -155,7 +155,7 @@ const Footer = () => {
                   <Linkedin size={22} strokeWidth={1.5} />
                 </motion.a>
                 <motion.a 
-                  href="#" 
+                  href="https://www.instagram.com/asso_atfal/" 
                   target="_blank" 
                   rel="noopener noreferrer"
                   whileHover={{ y: -5 }}

@@ -20,9 +20,7 @@ const ToolsSection = () => {
       <div className="max-w-7xl mx-auto flex flex-col items-center">
         
         <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-16">
-          <div className="bg-[#e2f1ff] text-[#00a8ff] px-4 py-1.5 rounded-full text-sm font-bold inline-block mb-4">
-            Notre Impact
-          </div>
+          
           <h2 className="text-4xl md:text-5xl font-black text-[#0b132b] mb-4">
             Nos Outils <span className="text-[#41e1a2]">& Ateliers</span>
           </h2>

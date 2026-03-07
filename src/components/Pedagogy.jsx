@@ -1,15 +1,50 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { CheckCircle2, ArrowRight, BookOpen, Download } from 'lucide-react';
 
 const Pedagogy = () => {
-  // Variants pour l'apparition au scroll (stagger effect)
+  // État pour gérer l'affichage du bouton après le clic
+  const [downloadStatus, setDownloadStatus] = useState("idle"); // "idle", "downloading", "success"
+  const [email, setEmail] = useState("");
+
+  // Fonction déclenchée lors de la soumission du formulaire
+  const handleDownload = (e) => {
+    e.preventDefault(); // Empêche le rechargement de la page
+
+    if (!email) return;
+
+    setDownloadStatus("downloading");
+
+    // Simulation d'un petit délai pour l'expérience utilisateur
+    setTimeout(() => {
+      // 1. Création d'un lien invisible
+      const link = document.createElement('a');
+      // 2. Lien vers ton fichier (qui doit être dans le dossier public/)
+      link.href = '/guide pédagogique.png'; 
+      // 3. Nom du fichier tel qu'il sera enregistré sur l'ordinateur de l'utilisateur
+      link.download = 'Guide_Pedagogique_ATFAL.png'; 
+      
+      // 4. On simule le clic pour forcer le téléchargement
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+
+      // 5. On met à jour le bouton pour dire "Merci"
+      setDownloadStatus("success");
+      setEmail(""); // On vide le champ email
+
+      // On remet le bouton à son état normal après 3 secondes
+      setTimeout(() => {
+        setDownloadStatus("idle");
+      }, 3000);
+
+    }, 800); // 800ms de délai artificiel
+  };
+
+  // Variants pour l'apparition au scroll
   const containerVariants = {
     hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: { staggerChildren: 0.15, delayChildren: 0.2 }
-    }
+    visible: { opacity: 1, transition: { staggerChildren: 0.15, delayChildren: 0.2 } }
   };
 
   const itemVariants = {
@@ -25,7 +60,7 @@ const Pedagogy = () => {
   ];
 
   return (
-    <section className="relative w-full py-24 px-8 md:px-16  overflow-hidden">
+    <section className="relative w-full py-24 px-8 md:px-16 overflow-hidden">
       
       {/* Petits éléments de déco en arrière-plan */}
       <motion.div 
@@ -43,7 +78,7 @@ const Pedagogy = () => {
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, amount: 0.3 }} // L'animation se déclenche quand 30% est visible
+          viewport={{ once: true, amount: 0.3 }} 
           className="flex flex-col gap-6"
         >
           {/* Sur-titre */}
@@ -71,7 +106,7 @@ const Pedagogy = () => {
               <motion.li 
                 key={index} 
                 variants={itemVariants}
-                whileHover={{ x: 10 }} // Petit effet au survol
+                whileHover={{ x: 10 }}
                 className="flex items-center gap-3 text-slate-700 font-medium cursor-default"
               >
                 <motion.div 
@@ -108,7 +143,7 @@ const Pedagogy = () => {
           transition={{ duration: 0.8, type: "spring", bounce: 0.4 }}
           className="relative w-full max-w-md mx-auto lg:ml-auto mt-10 lg:mt-0"
         >
-          {/* Widget Flottant Orange (Téléchargement) */}
+          {/* Widget Flottant Orange */}
           <motion.div 
             animate={{ y: [-5, 5, -5] }}
             transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
@@ -141,24 +176,34 @@ const Pedagogy = () => {
               Téléchargez notre guide pédagogique gratuit et recevez nos meilleures ressources chaque semaine.
             </p>
 
-            {/* Formulaire */}
-            <form className="w-full flex flex-col gap-4" onSubmit={(e) => e.preventDefault()}>
+            {/* FORMULAIRE DE TÉLÉCHARGEMENT */}
+            <form className="w-full flex flex-col gap-4" onSubmit={handleDownload}>
               <div className="flex flex-col text-left w-full gap-1.5">
                 <label className="text-xs font-bold text-slate-400 ml-2">Votre adresse email</label>
                 <input 
                   type="email" 
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
                   placeholder="exemple@ecole.fr" 
                   className="w-full px-5 py-3.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#00a8ff]/50 focus:border-[#00a8ff] transition-all"
                   required
+                  disabled={downloadStatus === "success"}
                 />
               </div>
 
               <motion.button 
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-                className="w-full bg-[#00a8ff] text-white font-bold py-4 rounded-xl shadow-[0_8px_20px_rgba(0,168,255,0.25)] mt-2 hover:bg-[#0097e6] transition-colors"
+                whileHover={downloadStatus === "idle" ? { scale: 1.02 } : {}}
+                whileTap={downloadStatus === "idle" ? { scale: 0.98 } : {}}
+                disabled={downloadStatus !== "idle"}
+                className={`w-full font-bold py-4 rounded-xl shadow-lg transition-colors mt-2 ${
+                  downloadStatus === "success" 
+                    ? "bg-[#2ecc71] text-white shadow-[#2ecc71]/20" 
+                    : "bg-[#00a8ff] text-white shadow-[#00a8ff]/25 hover:bg-[#0097e6]"
+                }`}
               >
-                Télécharger gratuitement
+                {downloadStatus === "idle" && "Télécharger gratuitement"}
+                {downloadStatus === "downloading" && "Téléchargement..."}
+                {downloadStatus === "success" && "Merci ! 🎉"}
               </motion.button>
             </form>
 
@@ -167,7 +212,7 @@ const Pedagogy = () => {
             </p>
           </div>
           
-          {/* Ombre douce en dessous de la carte pour accentuer l'effet 3D */}
+          {/* Ombre douce */}
           <div className="absolute -bottom-4 left-1/2 -translate-x-1/2 w-[85%] h-10 bg-slate-200/50 rounded-full blur-xl -z-10"></div>
         </motion.div>
 

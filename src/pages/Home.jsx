@@ -3,6 +3,9 @@ import Hero from '../components/Hero'
 import Pedagogy from '../components/Pedagogy'
 import Impact from '../components/Impact'
 import ToolsSection from '../components/Tool'
+import Podcast from '../components/Podcast'
+import Testimonials from '../components/Testimonials'
+import News from '../components/Blog'
 
 
 
@@ -16,6 +19,9 @@ export default function Home() {
             <Pedagogy/>
             <Impact/>
             <ToolsSection/>
+            <Podcast/>
+            <Testimonials/>
+            <News/>
        
         
 

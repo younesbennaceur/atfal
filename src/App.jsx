@@ -5,6 +5,11 @@ import Home from './pages/Home';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import ToolDetailsPage from './pages/ToolDetailsPage';
+import MissionPage from './pages/MissionPage';
+import ImpactPage from './pages/ImpactPage';
+import ToolsPage from './pages/ToolPage';
+import PodcastPage from './pages/PodcastPage';
+import NewsPage from './pages/NewsPage';
 
 // ✅ ScrollToTop
 function ScrollToTop() {
@@ -33,6 +38,11 @@ function App() {
       <Routes>
         <Route path='/' element={<Home />} />
         <Route path="/outil/:id" element={<ToolDetailsPage />} />
+        <Route path="/notre-mission" element={<MissionPage />} />
+        <Route path="/notre-impact" element={<ImpactPage />} />
+        <Route path="/outils-ateliers" element={<ToolsPage />} />
+        <Route path="/podcast" element={<PodcastPage />} />
+        <Route path="/actualites" element={<NewsPage />} />
       
       </Routes>
 

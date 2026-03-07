@@ -52,7 +52,7 @@ const ToolDetailsPage = () => {
             </div>
           </div>
 
-          {/* LA VIDÉO (S'il y en a une) */}
+         {/* LA VIDÉO YOUTUBE */}
           {toolData.videoType === "youtube" && (
             <div className="w-full aspect-video rounded-[2rem] overflow-hidden shadow-lg border border-slate-200">
               <iframe 
@@ -67,16 +67,28 @@ const ToolDetailsPage = () => {
             </div>
           )}
 
+          {/* LA VIDÉO LOCALE (.mp4) */}
           {toolData.videoType === "local" && (
             <div className="w-full aspect-video rounded-[2rem] overflow-hidden shadow-lg border border-slate-200 bg-black">
-              <video 
-                className="w-full h-full object-cover" 
-                controls 
-                preload="metadata"
-              >
+              <video className="w-full h-full object-cover" controls preload="metadata">
                 <source src={toolData.videoUrl} type="video/mp4" />
                 Votre navigateur ne supporte pas la lecture de cette vidéo.
               </video>
+            </div>
+          )}
+
+          {/* 🔴 NOUVEAU : LA VIDÉO GOOGLE DRIVE 🔴 */}
+          {toolData.videoType === "gdrive" && (
+            <div className="w-full aspect-video rounded-[2rem] overflow-hidden shadow-lg border border-slate-200 bg-slate-100">
+              <iframe 
+                src={toolData.videoUrl} 
+                width="100%" 
+                height="100%" 
+                allow="autoplay" 
+                title="Vidéo Google Drive"
+                frameBorder="0"
+                allowFullScreen
+              ></iframe>
             </div>
           )}
 
