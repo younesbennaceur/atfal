@@ -133,11 +133,11 @@ const Footer = () => {
               </a>
 
               {/* Email */}
-              <a href="mailto:contact.atfal.association@gmail.com" className="flex items-center gap-5 group">
+              <a href="mailto:Contact.atfal.association@gmail.com" className="flex items-center gap-5 group">
                 <div className="w-14 h-14 rounded-2xl bg-orange-100 text-orange-500 flex items-center justify-center group-hover:scale-110 transition-transform shadow-sm">
                   <Mail size={24} />
                 </div>
-                <span className="text-lg font-medium text-slate-700 group-hover:text-orange-600 transition-colors">contact.atfal.association@gmail.com</span>
+                <span className="text-lg font-medium text-slate-700 group-hover:text-orange-600 transition-colors">Contact.atfal.association@gmail.com</span>
               </a>
             </div>
 

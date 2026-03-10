@@ -9,7 +9,8 @@ export const toolsData = [
     public: "enfants (6–12 ans) – milieu scolaire et périscolaire", 
     format: "jeu de plateau ludo-pédagogique", 
     price: "120 euros TTC", 
-    helloAssoLink: "https://www.helloasso.com/associations/atfal/boutiques/jeux-de-sensibilisation-a-l-autisme/widget", 
+    helloAssoLink: "https://www.helloasso.com/associations/atfal/boutiques/jeux-de-sensibilisation-a-l-autisme/widget-vignette", 
+    widgetIframe: `<iframe id="haWidget" allowtransparency="true" src="https://www.helloasso.com/associations/atfal/boutiques/jeux-de-sensibilisation-a-l-autisme/widget-vignette" style="width:350px;border:none;" onload="window.addEventListener( 'message', function(e) { const dataHeight = e.data.height; const haWidgetElement = document.getElementById('haWidget'); haWidgetElement.height = dataHeight + 'px'; } )"></iframe>`,
     description: "Katy Pique est un jeu coopératif qui permet aux enfants de découvrir les réalités de l’autisme à travers des situations concrètes.", 
     listIntro: "Les joueurs doivent coopérer pour :", 
     list: [
@@ -41,7 +42,8 @@ export const toolsData = [
     public: "enfants dès 5/6 ans", 
     format: "jeu de cartes – type 7 familles", 
     price: "17 euros TTC", 
-    helloAssoLink: "https://www.helloasso.com/associations/atfal/boutiques/jeux-de-sensibilisation-a-l-autisme/widget", 
+    helloAssoLink: "https://www.helloasso.com/associations/atfal/boutiques/jeu-de-7-familles-katy-pique-et-les-6-enfants-extraordinaires/widget-vignette", 
+    widgetIframe: `<iframe id="haWidget" allowtransparency="true" src="https://www.helloasso.com/associations/atfal/boutiques/jeu-de-7-familles-katy-pique-et-les-6-enfants-extraordinaires/widget-vignette" style="width:350px;border:none;" onload="window.addEventListener( 'message', function(e) { const dataHeight = e.data.height; const haWidgetElement = document.getElementById('haWidget'); haWidgetElement.height = dataHeight + 'px'; } )"></iframe>`,
     description: "Un jeu simple et accessible pour découvrir différents profils d’enfants, dont des enfants avec des besoins spécifiques.", 
     listIntro: "Chaque famille met en lumière :", 
     list: [
@@ -56,13 +58,13 @@ export const toolsData = [
     ],
     difference: "Un outil léger, rapide à mettre en place, idéal en introduction à un travail plus approfondi sur l’inclusion.", 
     availability: "Disponible à la commande pour écoles, centres de loisirs et familles.", 
-    btnText: "Découvrir",
+    btnText: "Commander", // <-- Modifié ici
     isTool: true,
 
     // MEDIAS MIS À JOUR POUR GOOGLE DRIVE
     image: "/Photo jeu de 7 familles.png", 
-    videoType: "gdrive", // <-- Nouveau type !
-    videoUrl: "https://drive.google.com/file/d/1Z_gAZyMp24vnxHhgp9nh9PBute2kOGVe/preview" // <-- Lien modifié avec /preview
+    videoType: "gdrive", 
+    videoUrl: "https://drive.google.com/file/d/1Z_gAZyMp24vnxHhgp9nh9PBute2kOGVe/preview" 
   },
   {
     id: "ateliers-autisme",

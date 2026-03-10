@@ -29,7 +29,6 @@ const Hero = () => {
         className="absolute top-0 left-0 w-[350px] h-[350px] md:w-[500px] md:h-[500px] -z-10 -translate-x-1/4 -translate-y-1/4"
       >
         <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" className="w-full h-full">
-          {/* Couleur rose exacte de ton image */}
           <path fill="#f7e1ee" d="M39.7,-47.9C52.6,-36.8,65.2,-25.1,70.5,-10.1C75.8,4.9,73.8,23.1,64.1,37.3C54.4,51.5,37,61.6,20.2,65.5C3.3,69.4,-13.1,67,-27.6,60.1C-42.1,53.2,-54.8,41.9,-62.7,27.5C-70.6,13.1,-73.8,-4.4,-68.8,-20.1C-63.8,-35.8,-50.7,-49.6,-36.3,-60.1C-21.9,-70.6,-6.1,-77.8,6.8,-80.4C19.7,-83,32.6,-81,39.7,-47.9Z" transform="translate(100 100) scale(1.2)" />
         </svg>
       </motion.div>
@@ -41,7 +40,6 @@ const Hero = () => {
         className="absolute bottom-0 right-0 w-[400px] h-[300px] md:w-[600px] md:h-[400px] -z-10 translate-x-1/4 translate-y-1/4"
       >
         <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" className="w-full h-full">
-          {/* Couleur violette exacte de ton image */}
           <path fill="#e6dcf9" d="M51.5,-63.1C65.3,-53.4,74,-36.7,78.2,-19.1C82.4,-1.5,82.1,17.1,73.4,32.3C64.7,47.5,47.7,59.3,29.8,66.1C11.9,72.9,-6.9,74.7,-24.1,69.7C-41.3,64.7,-57,52.8,-67.2,37.2C-77.4,21.6,-82.1,2.4,-77.9,-14.9C-73.7,-32.2,-60.6,-47.5,-45.5,-56.9C-30.4,-66.3,-15.2,-69.8,1.6,-71.8C18.4,-73.8,36.8,-74.3,51.5,-63.1Z" transform="translate(100 100) scale(1.4) rotate(-20)" />
         </svg>
       </motion.div>
@@ -97,19 +95,30 @@ const Hero = () => {
             <span className="text-[#00a8ff] font-extrabold text-sm tracking-wide">✨ Ludo-pédagogie & Inclusion</span>
           </motion.div>
 
-          <motion.h1 variants={popUpVariant} className="text-[2.75rem] md:text-6xl font-black text-[#1a202c] leading-[1.15] tracking-tight">
-            L'inclusion de la <br />
+          <motion.h1 variants={popUpVariant} className="text-[2.75rem] md:text-5xl lg:text-6xl font-black text-[#1a202c] leading-[1.2] tracking-tight">
+            L’inclusion de la <br />
+            {/* Ligne 1 */}
             <span className="relative text-[#00a8ff] inline-block z-10">
-              neuroatypie
+              neuro-atypie
               <motion.div 
                 initial={{ width: 0, opacity: 0 }}
                 animate={{ width: "105%", opacity: 1 }}
                 transition={{ delay: 1, duration: 0.6, type: "spring" }}
                 className="absolute bottom-1.5 -left-2 h-3.5 bg-[#f39c12] -z-10 rounded-full"
               />
+            </span>
+            <span className="text-[#00a8ff]"> et de </span>
+            {/* Ligne 2 */}
+            <span className="relative text-[#00a8ff] inline-block z-10">
+              l’autisme :
+              <motion.div 
+                initial={{ width: 0, opacity: 0 }}
+                animate={{ width: "105%", opacity: 1 }}
+                transition={{ delay: 1.2, duration: 0.6, type: "spring" }}
+                className="absolute bottom-1.5 -left-2 h-3.5 bg-[#f39c12] -z-10 rounded-full"
+              />
             </span> <br />
-            sur les temps <br />
-            périscolaires.
+             un défi collectif
           </motion.h1>
 
           <motion.div variants={popUpVariant} className="bg-white/60 backdrop-blur-md p-6 rounded-3xl border border-white max-w-lg shadow-[0_8px_30px_rgb(0,0,0,0.04)]">
